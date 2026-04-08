@@ -56,7 +56,7 @@ def main():
     repetitions = detect_repetitions(mfcc, hop_length, sr, similarity_threshold=args.threshold_rep)
     
     # 5. Output
-    output_str = format_output(pauses, repetitions, output_json=args.json)
+    output_str = format_output(args.input, pauses, repetitions, output_json=args.json)
     
     if args.json:
         print(output_str)

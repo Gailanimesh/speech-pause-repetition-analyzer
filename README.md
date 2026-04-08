@@ -74,3 +74,22 @@ Repetitions Detected:
 1. [Time: 0.00s - 2.65s] Similarity: 0.98
 ```
 A visual plot showing waveform, energy, and labeled segments will be saved in the directory!
+
+---
+
+## 🎵 Custom Audio Testing (AAC format)
+
+If you have custom audio files in non-wav formats like `tesingaudio.aac`, `librosa` might fail without system-level FFmpeg installed. You can easily convert them using pure Python via `PyAV`!
+
+1. Install PyAV:
+   ```bash
+   pip install av
+   ```
+2. Convert and test:
+   ```bash
+   # Run your provided conversion script
+   python convert.py 
+   
+   # Run the analysis on the generated wav file
+   python main.py --input testingaudio.wav --plot
+   ```

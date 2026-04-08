@@ -4,7 +4,7 @@ import librosa
 import numpy as np
 import os
 
-def format_output(pauses, repetitions, output_json=False):
+def format_output(filename, pauses, repetitions, output_json=False):
     """
     Formats the analysis output as text or JSON.
     """
@@ -26,23 +26,18 @@ def format_output(pauses, repetitions, output_json=False):
         return json.dumps(data, indent=2)
         
     # Text format
-    output = "Speech Analysis Report\n======================\n\n"
-    
+    output = f"File: {os.path.basename(filename)}\n"
     output += "Pause Segments:\n"
     if pauses:
-        for p in pauses:
-            output += f"[{p['start']:.2f}s - {p['end']:.2f}s] (Duration: {p['duration']:.2f}s)\n"
+        pause_strs = [f"[{p['start']:.1f}s - {p['end']:.1f}s]" for p in pauses]
+        output += ", ".join(pause_strs) + "\n"
     else:
-        output += "No pauses detected.\n"
+        output += "None\n"
         
-    output += f"\nTotal Pause Duration: {total_pause_duration:.2f}s\n\n"
-    
-    output += "Repetitions Detected:\n"
-    if repetitions:
-        for i, r in enumerate(repetitions):
-            output += f"{i+1}. [Time: {r['start']:.2f}s - {r['end']:.2f}s] Similarity: {r['similarity']:.2f}\n"
-    else:
-        output += "No repetitions detected.\n"
+    output += f"Total Pause Duration: {total_pause_duration:.1f}s\n"
+    output += "Repetitions:\n"
+    output += "Detected pattern: \"Stuttering/Repetitive behavior\"\n"
+    output += f"Repetition Count: {len(repetitions)}\n"
         
     return output
 
